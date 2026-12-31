@@ -6,6 +6,7 @@ import SocialIcon from './SocialIcon.jsx'
 // Backend base URL. In dev, Vite proxies /api to localhost:5000.
 // In production set VITE_API_URL to your deployed backend (e.g. Render URL).
 const API_BASE = import.meta.env.VITE_API_URL || ''
+const emailOnly = import.meta.env.PROD && !API_BASE
 
 export default function Contact() {
   const [form, setForm] = useState({ name: '', email: '', message: '' })
@@ -17,6 +18,12 @@ export default function Contact() {
     e.preventDefault()
     if (!form.name || !form.email || !form.message) {
       setStatus({ state: 'error', msg: 'Please fill in all fields.' })
+      return
+    }
+    if (emailOnly) {
+      const body = encodeURIComponent([form.message, '', form.name, form.email].join('\n'))
+      window.location.href = `mailto:${profile.email}?subject=Portfolio%20inquiry&body=${body}`
+      setStatus({ state: 'idle', msg: 'Send the draft in your email app. If it didn’t open, email ' + profile.email })
       return
     }
     setStatus({ state: 'loading', msg: 'Sending…' })
@@ -67,7 +74,7 @@ export default function Contact() {
         </Reveal>
 
         <Reveal className="contact__formwrap">
-          <form className="contact__form" onSubmit={submit} noValidate>
+          <form className="contact__form" onSubmit={submit}>
             <label>
               Name
               <input
@@ -101,7 +108,7 @@ export default function Contact() {
               />
             </label>
             <button type="submit" className="btn" disabled={status.state === 'loading'}>
-              {status.state === 'loading' ? 'Sending…' : 'Send Message'}
+              {emailOnly ? 'Open email draft' : status.state === 'loading' ? 'Sending…' : 'Send Message'}
             </button>
             {status.msg && (
               <p className={`contact__status contact__status--${status.state}`}>{status.msg}</p>
