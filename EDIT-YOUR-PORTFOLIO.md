@@ -14,8 +14,8 @@ If `npm run dev` is running, the site updates the moment you save. If not, run
 
 ## 📸 Change your profile picture
 
-1. Get your new photo ready as a **square-ish image** named `sat.png`.
-2. Put it in `client/public/images/` (replace the existing `sat.png`).
+1. Get your new photo ready as a **square-ish image** named `sat.webp`.
+2. Put it in `client/public/images/` (replace the existing `sat.webp`).
 3. Save. Done — the hero photo updates.
 
 > Want to keep a different filename? Then open `client/src/data/portfolio.js`

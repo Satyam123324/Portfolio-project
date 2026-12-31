@@ -1,7 +1,7 @@
 // ════════════════════════════════════════════════════════════════════
 //  EDIT YOUR PORTFOLIO HERE  —  this one file controls all the text.
 //  After saving, the site updates automatically (if `npm run dev` is running).
-//   • Profile picture → replace  client/public/images/sat.png  (keep the name)
+//   • Profile picture → replace  client/public/images/sat.webp  (keep the name)
 //   • Resume PDF      → replace  client/public/resume.pdf
 //  Full guide: see  EDIT-YOUR-PORTFOLIO.md  in the project root.
 // ════════════════════════════════════════════════════════════════════
@@ -12,12 +12,12 @@ export const profile = {
   title: 'Software Developer',
   roles: ['Software Developer', 'Full-Stack (MERN) Developer', 'MCA Student', 'Problem Solver'],
   tagline:
-    'Motivated MCA student and full-stack developer who turns real-world problems into clean, innovative software with Java, React, Node.js and SQL.',
+    'I build full-stack applications with React, Java and Node.js. I’m pursuing an MCA at G.L. Bajaj in Greater Noida.',
   location: 'Greater Noida, India',
   email: 'satyam.aggarwal1t2@gmail.com',
   phone: '+91 7817991391',
   resumeUrl: '/resume.pdf',
-  avatar: '/images/sat.png',
+  avatar: '/images/sat.webp',
 }
 
 // ── 2. SOCIAL LINKS ──  icon: 'github' | 'linkedin' | 'mail'
@@ -29,13 +29,13 @@ export const socials = [
 
 // ── 3. ABOUT ──  each string is one paragraph
 export const about = [
-  'I’m Satyam Aggarwal, a Software Developer and MCA student based in Greater Noida, India. I have a strong foundation in Java, SQL, and full-stack web development with React.js, Node.js and MySQL, and I love solving real-world problems through clean, innovative software.',
-  'Backed by hands-on experience building full-stack applications and an industry-oriented internship, I enjoy taking a problem from a rough idea to a working product — and I’m always eager to keep learning and growing as a developer.',
+  'I started building web applications during my BCA at Silver Bells Institute. Today I work across the stack, from designing a booking flow to writing APIs and modelling data in SQL.',
+  'At Infosys Springboard, I worked on a platform that helps teams identify gaps in employee skills. My personal projects explore online marketplaces, photography bookings and AI-assisted research.',
 ]
 
 export const stats = [
   { value: '2', label: 'Internships\ncompleted' },
-  { value: '6', label: 'Full-stack\nprojects' },
+  { value: '6', label: 'Selected\nprojects' },
   { value: '7.98', label: 'MCA CGPA\n(Sem 1 & 2)' },
 ]
 
@@ -69,7 +69,7 @@ export const education = [
   },
   {
     degree: 'Bachelor of Computer Applications (BCA)',
-    period: '2022 — 2025',
+    period: '2020 — 2025',
     status: 'Completed',
     institution: 'Silver Bells Institute for Higher Education, Shamli',
     score: '70.83%',
@@ -83,7 +83,7 @@ export const experience = [
     role: 'Virtual Intern — Springboard 7.0',
     company: 'Infosys Springboard',
     period: 'Jun 2026 — Aug 2026',
-    current: true,
+    current: false,
     points: [
       'Selected for the 8-week industry-oriented internship focused on real-world software development.',
       'Developed the Organizational Knowledge Gap Intelligence Platform to identify and bridge team knowledge gaps.',
@@ -112,6 +112,7 @@ export const certifications = [
 // ── 8. PROJECTS ──  featured:true makes a card wider; use '#' for missing links
 export const projects = [
   {
+    symbol: 'gift',
     title: 'GiftSoul — Emotion-Based Gifting Marketplace',
     description:
       'A full-stack gifting marketplace connecting gift creators with buyers, with an AI-powered gift finder, pool-funded group gifting, reviews, and Razorpay payments. Built with Next.js + Supabase and a 3D animated gift-box hero. Live and deployed.',
@@ -121,48 +122,48 @@ export const projects = [
     featured: true,
   },
   {
+    symbol: 'camera',
     title: 'PhotoConnect — Photography Booking Platform',
     description:
       'MERN-stack platform to discover and book photographers, with JWT authentication, Cloudinary photo uploads, portfolios, and a booking dashboard. Crafted an “Editorial Noir” UI with 3D scroll and lens-zoom animations.',
     tags: ['React', 'Node.js', 'MongoDB', 'JWT', 'Cloudinary'],
     github: 'https://github.com/Satyam123324/Photography-website',
-    demo: '#',
     featured: true,
   },
   {
+    symbol: 'network',
     title: 'Knowledge Gap Intelligence Platform',
     description:
       'A full-stack platform (Infosys Springboard) that maps employee skills, detects missing competencies across teams, and recommends targeted learning. Spring Boot + React with JWT and Google/GitHub OAuth login, containerised with Docker.',
     tags: ['React', 'Spring Boot', 'Java', 'PostgreSQL', 'OAuth', 'Docker'],
-    github: '#',
-    demo: '#',
+    github: 'https://github.com/Satyam123324/Infosys-Virtual-Internship-7.0-Organizational-Knowledge-Gap-Intelligence-Platform-',
     featured: false,
   },
   {
-    title: 'AI Review Analyzer',
-    description:
-      'An NLP web app that takes any text or review and returns sentiment, a concise summary, and detected emotions using pre-trained models — no training required. Built with Python and Flask.',
-    tags: ['Python', 'Flask', 'NLP', 'Transformers'],
+    symbol: 'chart',
+    title: 'InvestAI Analyst',
+    description: 'An AI agent that breaks investment research into a sequence of analysis steps using IBM watsonx.',
+    tags: ['AI', 'IBM watsonx'],
     github: 'https://github.com/Satyam123324/investai-analyst',
-    demo: '#',
     featured: false,
   },
   {
-    title: 'Gym Management System',
-    description:
-      'A management system with member registration, attendance tracking, subscription management, and clean data handling, built during my Unified Mentor internship.',
-    tags: ['React', 'Node.js', 'MySQL'],
+    symbol: 'gym',
+    title: 'Intense Gym',
+    description: 'A gym website built during my internship at Unified Mentor.',
+    tags: ['Web development'],
     github: 'https://github.com/Satyam123324/Gym-Management-System',
-    demo: '#',
     featured: false,
   },
   {
-    title: '3D Developer Portfolio',
+    symbol: 'code',
+    title: 'Developer Portfolio',
     description:
-      'This website — a 3D-animated portfolio with a live WebGL background, glassmorphism UI, an AI assistant, and an Express + MongoDB contact backend.',
-    tags: ['React', 'Three.js', 'Node', 'MongoDB'],
+      'My responsive portfolio with interactive project cards, a guided chat assistant and an Express contact form backed by MongoDB.',
+    tags: ['React', 'Node', 'MongoDB'],
     github: 'https://github.com/Satyam123324/Portfolio-project',
-    demo: '#',
+    demo: 'https://portfolio-project-one-flax.vercel.app',
     featured: false,
   },
 ]
+

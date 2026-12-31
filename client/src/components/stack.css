@@ -1,0 +1,51 @@
+.atom,.stackSwitch {
+  position:absolute;
+  background:#0c191fee;
+  border:1px solid #6affd455;
+  box-shadow:0 14px 30px #03090d55;
+  color:var(--grad-a);
+}
+.atom {
+  width:23%; padding:3%; top:10%; left:-12%; border-radius:26%;
+  animation:levitate 5s ease-in-out infinite;
+  pointer-events:none;
+}
+.electron { offset-path:path('M43 0A43 16 0 1 1 -43 0A43 16 0 1 1 43 0'); animation:orbit 3s linear infinite; }
+@keyframes orbit { to {offset-distance:100%} }
+@keyframes levitate { 50% {transform:translateY(-9px) rotate(5deg)} }
+.stackSwitch {
+  z-index:2; right:-9%; top:59%; display:flex; gap:9px; align-items:center;
+  padding:12px 15px; border-radius:14px; font:600 13px monospace; cursor:pointer;
+  transition:background .25s, transform .25s;
+}
+.stackSwitch:hover { background:#153539; transform:translateY(-3px); }
+.stackSwitch path,.board { animation:separate 3s ease-in-out infinite; }
+.stackSwitch path:first-child { animation-direction:reverse; }
+.stackSwitch path:last-child { animation:none; }
+@keyframes separate { 50% { translate:0 -4px } }
+.stackSwitch[aria-expanded=true] { top:-16px; right:-8px; }
+.stackView {
+  position:absolute; inset:0; border-radius:28px; border:1px solid #53cdac80;
+  background:radial-gradient(ellipse at center,#123f40,#0a141d 72%);
+  display:flex; flex-direction:column; align-items:center; padding:36px 12px 8px;
+  text-align:center; animation:arrive .4s ease-out;
+}
+.stackView strong { font:600 clamp(13px,1.2vw,16px) var(--font-display); }
+.diagram { color:var(--grad-a); flex:1; min-height:0; width:100%; margin:6px 0; }
+.diagram text { font:bold 15px monospace; fill:white; stroke:none; text-anchor:middle; }
+.signal { stroke:white; stroke-dasharray:4 16; animation:packet 1s linear infinite; }
+@keyframes packet { to {stroke-dashoffset:-40} }
+.layers { display:flex; gap:4px; }
+.layers button { background:none; color:#bacfd5; border:0; border-radius:7px; padding:9px 7px; cursor:pointer; font:600 12px monospace; }
+.layers button[aria-pressed=true] { background:var(--grad-a); color:#071e1a; }
+.stackView p { color:#b7cbd2; font:13px/1.45 system-ui; margin:8px 0 0; min-height:4.4em; max-width:290px; }
+@media(max-width:760px) {
+  .portrait:has(.stackView) { min-height:390px; }
+  .portrait:has(.stackView) figure { visibility:hidden; }
+  .atom { left:-9%; }
+  .stackSwitch { right:-7%; font-size:12px; padding:10px; }
+  .layers button { font-size:11px; padding:10px 5px; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .electron { offset-distance:25%; }
+}

@@ -7,7 +7,7 @@ export function useTilt(max = 12) {
 
   const onMove = (e) => {
     const el = ref.current
-    if (!el) return
+    if (!el || matchMedia('(prefers-reduced-motion: reduce), (pointer: coarse)').matches) return
     const r = el.getBoundingClientRect()
     const px = (e.clientX - r.left) / r.width
     const py = (e.clientY - r.top) / r.height

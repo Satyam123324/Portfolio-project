@@ -27,14 +27,14 @@ export default function Contact() {
         body: JSON.stringify(form),
       })
       const data = await res.json().catch(() => ({}))
-      if (!res.ok) throw new Error(data.error || 'Something went wrong.')
+      if (!res.ok || data.ok !== true) throw new Error(data.error || 'Something went wrong.')
       setStatus({ state: 'success', msg: 'Thanks! Your message has been sent. 🎉' })
       setForm({ name: '', email: '', message: '' })
     } catch (err) {
       setStatus({
         state: 'error',
         msg:
-          'Could not reach the server. Start the backend, or email me directly at ' +
+          'Your message wasn’t sent. Please email me at ' +
           profile.email,
       })
     }
@@ -72,7 +72,7 @@ export default function Contact() {
               Name
               <input
                 type="text"
-                name="name"
+                name="name" maxLength={100}
                 value={form.name}
                 onChange={update}
                 placeholder="Your name"
@@ -83,7 +83,7 @@ export default function Contact() {
               Email
               <input
                 type="email"
-                name="email"
+                name="email" maxLength={160}
                 value={form.email}
                 onChange={update}
                 placeholder="you@example.com"
@@ -93,7 +93,7 @@ export default function Contact() {
             <label>
               Message
               <textarea
-                name="message"
+                name="message" maxLength={2000}
                 rows="5"
                 value={form.message}
                 onChange={update}

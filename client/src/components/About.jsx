@@ -1,5 +1,6 @@
 import { education, about, stats } from '../data/portfolio.js'
 import Reveal from './Reveal.jsx'
+import CountUp from './CountUp.jsx'
 
 export default function About() {
   return (
@@ -17,7 +18,7 @@ export default function About() {
           <div className="about__facts">
             {stats.map((s) => (
               <div className="about__fact" key={s.label}>
-                <span className="about__fact-num grad-text">{s.value}</span>
+                <span className="about__fact-num grad-text"><CountUp value={s.value} /></span>
                 <span className="about__fact-label">
                   {s.label.split('\n').map((line, i) => (
                     <span key={i}>{line}{i === 0 ? <br /> : null}</span>

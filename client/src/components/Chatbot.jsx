@@ -57,7 +57,7 @@ function answer(qRaw) {
 
   // specific project
   const proj = projectByQuery(q)
-  if (proj && has('project', 'giftsoul', 'photoconnect', 'gym', 'review', 'analyzer', 'knowledge', 'gap', 'tell me about', 'gift', 'photo', 'about'))
+  if (proj && has('project', 'giftsoul', 'photoconnect', 'gym', 'investai', 'analyst', 'knowledge', 'gap', 'tell me about', 'gift', 'photo', 'about'))
     return { text: `${proj.title}\n\n${proj.description}\n\nTech: ${proj.tags.join(', ')}`, actions: projectActions(proj), chips: ['Other projects', 'Skills'] }
 
   // projects filtered by tech
@@ -74,7 +74,7 @@ function answer(qRaw) {
       text: `${FIRST} has built ${projects.length} projects, including:\n` +
         projects.map((p) => `• ${p.title}`).join('\n') + `\n\nAsk me about any one by name!`,
       actions: [{ label: 'Open Projects ↓', url: '#projects' }],
-      chips: ['GiftSoul', 'PhotoConnect', 'AI Review Analyzer'],
+      chips: ['GiftSoul', 'PhotoConnect', 'InvestAI Analyst'],
     }
 
   // specific skill
@@ -147,7 +147,6 @@ const DEFAULT_CHIPS = ['Projects', 'Skills', 'Experience', 'Contact', 'Résumé'
 
 export default function Chatbot() {
   const [open, setOpen] = useState(false)
-  const [tease, setTease] = useState(false)
   const [typing, setTyping] = useState(false)
   const [chips, setChips] = useState(DEFAULT_CHIPS)
   const [messages, setMessages] = useState([
@@ -160,13 +159,7 @@ export default function Chatbot() {
     if (bodyRef.current) bodyRef.current.scrollTop = bodyRef.current.scrollHeight
   }, [messages, typing, open])
 
-  // greeting popup after a moment (only if unopened)
-  useEffect(() => {
-    const t = setTimeout(() => setTease(true), 3500)
-    return () => clearTimeout(t)
-  }, [])
-
-  const openPanel = () => { setOpen(true); setTease(false) }
+  const openPanel = () => { setOpen(true) }
 
   const send = (text) => {
     const q = (text ?? value).trim()
@@ -247,16 +240,8 @@ export default function Chatbot() {
         </div>
       )}
 
-      {!open && tease && (
-        <button className="bot__tease" onClick={openPanel}>
-          👋 Hi! Ask me anything about {FIRST}
-          <i onClick={(e) => { e.stopPropagation(); setTease(false) }}>✕</i>
-        </button>
-      )}
-
       <button className="bot__fab" onClick={() => (open ? setOpen(false) : openPanel())} aria-label="Chat assistant">
-        {open ? '✕' : '💬'}
-        {!open && <span className="bot__dot" />}
+        {open ? '✕' : <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#091819" strokeWidth="1.8" aria-hidden="true"><path d="M20 14a4 4 0 0 1-4 4h-5l-6 4v-5a4 4 0 0 1-2-3V7a4 4 0 0 1 4-4h9a4 4 0 0 1 4 4Z"/><path d="M7 9h9M7 13h6"/></svg>}
       </button>
     </div>
   )

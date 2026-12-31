@@ -1,4 +1,4 @@
-import Scene3D from './components/Scene3D.jsx'
+import ScrollProgress from './components/ScrollProgress.jsx'
 import Navbar from './components/Navbar.jsx'
 import Hero from './components/Hero.jsx'
 import About from './components/About.jsx'
@@ -13,7 +13,7 @@ import Chatbot from './components/Chatbot.jsx'
 export default function App() {
   return (
     <>
-      <Scene3D />
+      <ScrollProgress />
       <div className="app">
         <Navbar />
         <main>

@@ -107,7 +107,7 @@ connection string into `MONGO_URI`.
 | Method | Route           | Purpose                                   |
 |--------|-----------------|-------------------------------------------|
 | POST   | `/api/contact`  | Save a contact message `{name,email,message}` |
-| GET    | `/api/contact`  | List recent messages (protect in production) |
+
 
 The contact endpoint is rate-limited (20 requests / 15 min) to reduce spam.
 

@@ -1,0 +1,10 @@
+.circuit { display:block; width:100%; margin-bottom:18px; border-radius:12px; background:radial-gradient(circle,#16403e,#091419 60%); fill:none; stroke:#32605e; }
+.circuit text { font:600 11px monospace; fill:#c2ddd9; stroke:#091419; stroke-width:8px; paint-order:stroke; text-anchor:middle; }
+.circuit .pulse { stroke:var(--grad-a); stroke-dasharray:14 120; animation:transmit 2.6s linear infinite; }
+.circuit g:nth-child(2) .pulse { animation-direction:reverse; }
+.circuit .rotor { transform-origin:170px 50px; stroke:#69bfbc; animation:spinRing 20s linear infinite; }
+.circuit .glyph { stroke:var(--grad-a); stroke-width:2; stroke-linejoin:round; stroke-linecap:round; }
+.project:hover .glyph { filter:drop-shadow(0 0 4px #55e5ba); }
+.project__flag { padding:3px 8px; border-radius:5px; }
+@keyframes transmit { to { stroke-dashoffset:-134 } }
+@keyframes spinRing { to { transform:rotate(360deg) } }

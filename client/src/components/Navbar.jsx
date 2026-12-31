@@ -6,12 +6,12 @@ const links = [
   { href: '#experience', label: 'Experience' },
   { href: '#skills', label: 'Skills' },
   { href: '#projects', label: 'Projects' },
-  { href: '#contact', label: 'Contact' },
 ]
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false)
   const [open, setOpen] = useState(false)
+  const [active, setActive] = useState('#home')
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 20)
@@ -19,22 +19,45 @@ export default function Navbar() {
     return () => window.removeEventListener('scroll', onScroll)
   }, [])
 
+  // scroll-spy: highlight the section currently in view
+  useEffect(() => {
+    const ids = links.map((l) => l.href.slice(1))
+    const obs = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((e) => {
+          if (e.isIntersecting) setActive(`#${e.target.id}`)
+        })
+      },
+      { rootMargin: '-45% 0px -50% 0px' }
+    )
+    ids.forEach((id) => {
+      const el = document.getElementById(id)
+      if (el) obs.observe(el)
+    })
+    return () => obs.disconnect()
+  }, [])
+
   return (
     <header className={`nav ${scrolled ? 'nav--scrolled' : ''}`}>
       <div className="nav__inner">
         <a href="#home" className="nav__brand" onClick={() => setOpen(false)}>
-          <span className="nav__brand-dot" />
-          Satyam<span className="grad-text">.dev</span>
+          <span className="mark" aria-hidden="true">&lt;/&gt;</span>
+          Satyam.dev
         </a>
 
         <nav className={`nav__links ${open ? 'nav__links--open' : ''}`}>
           {links.map((l) => (
-            <a key={l.href} href={l.href} onClick={() => setOpen(false)}>
+            <a
+              key={l.href}
+              href={l.href}
+              className={active === l.href ? 'nav__link--active' : ''}
+              onClick={() => setOpen(false)}
+            >
               {l.label}
             </a>
           ))}
           <a href="#contact" className="btn btn--sm nav__cta" onClick={() => setOpen(false)}>
-            Let’s talk
+            Let’s talk ↗
           </a>
         </nav>
 
